@@ -13,6 +13,7 @@ sub new {
     $self;
 }
 
+## Trieを構成
 sub add_string {
     my ($self, $string) = @_;
 
@@ -22,6 +23,7 @@ sub add_string {
     push @{$node->{_accept}}, length $string;
 }
 
+## Faliure linksを貼る処理
 sub make_failure_links {
     my $self = shift;
     my $root = $self->{root};
@@ -51,6 +53,7 @@ sub make_failure_links {
     }
 }
 
+## オートマトンに入力を与えてキーワード抽出を行う処理
 sub match {
     my ($self, $string) = @_;
     my $node = my $root = $self->{root};
